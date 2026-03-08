@@ -158,7 +158,7 @@ var geoCmd = &cobra.Command{
 		}
 
 		if err != nil {
-			fmt.Printf("❌ Error: %v\n", err)
+			fmt.Printf(" Error: %v\n", err)
 			return
 		}
 
@@ -180,11 +180,11 @@ var bulkGeoCmd = &cobra.Command{
 		output, _ := cmd.Flags().GetString("output")
 		delay, _ := cmd.Flags().GetInt("delay")
 
-		fmt.Printf("📋 Processing IP addresses from %s...\n", filename)
+		fmt.Printf(" Processing IP addresses from %s...\n", filename)
 
 		ips, err := readIPsFromFile(filename)
 		if err != nil {
-			fmt.Printf("❌ Error reading file: %v\n", err)
+			fmt.Printf(" Error reading file: %v\n", err)
 			return
 		}
 
@@ -194,12 +194,12 @@ var bulkGeoCmd = &cobra.Command{
 
 			location, err := getLocationFromFreeAPI(strings.TrimSpace(ip))
 			if err != nil {
-				fmt.Printf(" ❌ Failed\n")
+				fmt.Printf("  Failed\n")
 				continue
 			}
 
 			results = append(results, location)
-			fmt.Printf(" ✅ %s, %s\n", location.City, location.Country)
+			fmt.Printf("  %s, %s\n", location.City, location.Country)
 
 			// Rate limiting - be nice to free APIs
 			if delay > 0 && i < len(ips)-1 {
@@ -210,7 +210,7 @@ var bulkGeoCmd = &cobra.Command{
 		if output != "" {
 			data, _ := json.MarshalIndent(results, "", "  ")
 			os.WriteFile(output, data, 0644)
-			fmt.Printf("📁 Results saved to %s\n", output)
+			fmt.Printf(" Results saved to %s\n", output)
 		}
 	},
 }
@@ -251,7 +251,7 @@ func portScan(host string, startPort, endPort, threads int) ScanResult {
 				conn.Close()
 				result.OpenPorts = append(result.OpenPorts, p)
 				stat.Status = "open"
-				fmt.Printf("✅ Port %d: OPEN (%dms)\n", p, scanDuration)
+				fmt.Printf(" Port %d: OPEN (%dms)\n", p, scanDuration)
 			} else {
 				stat.Status = "closed"
 			}
@@ -288,9 +288,9 @@ func advancedPing(host string, count, interval int) {
 			if duration > maxTime {
 				maxTime = duration
 			}
-			fmt.Printf("✅ Ping %d: %dms\n", i+1, duration)
+			fmt.Printf(" Ping %d: %dms\n", i+1, duration)
 		} else {
-			fmt.Printf("❌ Ping %d: Request timeout\n", i+1)
+			fmt.Printf(" Ping %d: Request timeout\n", i+1)
 		}
 
 		if i < count-1 {
@@ -299,7 +299,7 @@ func advancedPing(host string, count, interval int) {
 	}
 
 	fmt.Println("─────────────────────────────────────")
-	fmt.Printf("📈 Statistics:\n")
+	fmt.Printf(" Statistics:\n")
 	fmt.Printf("   Packets sent: %d, Received: %d, Lost: %d (%.1f%% loss)\n",
 		count, successCount, count-successCount,
 		float64(count-successCount)/float64(count)*100)
@@ -313,14 +313,14 @@ func advancedPing(host string, count, interval int) {
 func monitorService(target string, duration int) {
 	parts := strings.Split(target, ":")
 	if len(parts) != 2 {
-		fmt.Println("❌ Invalid target format. Use host:port")
+		fmt.Println(" Invalid target format. Use host:port")
 		return
 	}
 
 	host, portStr := parts[0], parts[1]
 	port, err := strconv.Atoi(portStr)
 	if err != nil {
-		fmt.Println("❌ Invalid port number")
+		fmt.Println(" Invalid port number")
 		return
 	}
 
